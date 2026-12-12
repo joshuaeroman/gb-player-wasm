@@ -1,5 +1,7 @@
 # gb-player-wasm
 
+**[Try the live demo](https://joshuaeroman.github.io/gb-player-wasm/)** with your own ROM or GBS file. No installation required.
+
 WebAssembly bindings for [SeeLog’s GB Player](https://github.com/SeeLog/gb-player). Play music from supported Game Boy, Game Boy Color, Game Boy Advance and Nintendo DS ROMs or GBS files in the browser. The original music engine runs locally. No ROMs are included.
 
 ## Run the demo
