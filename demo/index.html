@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GB Player · WASM demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="cart" viewBox="0 0 32 32">
+        <path d="M4 29V3h21l3 3v23H4Zm6-18h12M10 16h12M12 24h8M8 3v3m16-3v3" />
+      </symbol>
+      <symbol id="play-icon" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="m6 3 15 9-15 9z" />
+      </symbol>
+      <symbol id="pause-icon" viewBox="0 0 24 24">
+        <path stroke-width="5" d="M7 4v16M17 4v16" />
+      </symbol>
+      <symbol id="restart-icon" viewBox="0 0 24 24">
+        <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" />
+      </symbol>
+      <symbol id="next-icon" viewBox="0 0 24 24">
+        <path d="M19 4v16M5 5v14l11-7z" />
+      </symbol>
+    </svg>
+    <header>
+      <svg aria-hidden="true"><use href="#cart" /></svg
+      ><strong>GB Player</strong
+      ><a href="https://github.com/SeeLog/gb-player">Upstream project</a
+      ><button id="open" hidden>Open ROM</button
+      ><input id="file" type="file" accept=".gb,.gbc,.gbs,.gba,.nds" hidden />
+    </header>
+    <p id="error" role="alert"></p>
+    <main id="welcome">
+      <section>
+        <svg aria-hidden="true"><use href="#cart" /></svg>
+        <h1>Drop a ROM to play its soundtrack</h1>
+        <p>
+          Choose a supported Game Boy, Game Boy Color, Advance or DS game, or a
+          GBS file.
+        </p>
+        <button id="choose" class="primary">Choose file</button>
+        <small>Your file stays in this browser.</small>
+      </section>
+    </main>
+    <main id="player" hidden>
+      <aside>
+        <h2 id="game"></h2>
+        <input
+          id="search"
+          type="search"
+          placeholder="Find a song"
+          aria-label="Filter songs"
+        />
+        <nav id="songs" aria-label="Soundtrack"></nav>
+      </aside>
+      <section id="deck">
+        <h1 id="title"></h1>
+        <div class="controls">
+          <button id="prev" aria-label="Previous song" title="Previous song">
+            <svg><use href="#next-icon" /></svg>
+          </button>
+          <button id="play" class="primary" aria-label="Play">
+            <svg><use href="#play-icon" /></svg>
+          </button>
+          <button id="next" aria-label="Next song" title="Next song">
+            <svg><use href="#next-icon" /></svg>
+          </button>
+          <button id="restart" aria-label="Restart" title="Restart">
+            <svg><use href="#restart-icon" /></svg>
+          </button>
+          <label
+            >Speed
+            <input
+              type="range"
+              id="tempo"
+              min="50"
+              max="200"
+              step="5"
+              value="100"
+            /><output id="speed">100%</output></label
+          >
+        </div>
+        <div id="timeline">
+          <div id="progress"></div>
+          <div id="marker" hidden></div>
+        </div>
+        <div class="times">
+          <span id="elapsed">0:00.0</span><span id="timing"></span>
+        </div>
+        <canvas
+          id="roll"
+          aria-label="Piano roll showing recent notes by channel"
+        ></canvas>
+        <div class="heading">
+          <h2>Channels</h2>
+          <button id="reset">Reset mix</button>
+        </div>
+        <div id="mixer"></div>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "gb-player-wasm",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/gb-player-wasm.d.ts",
+      "import": "./dist/gb-player-wasm.js"
+    },
+    "./gb-player-wasm_bg.wasm": "./dist/gb-player-wasm_bg.wasm"
+  },
+  "files": [
+    "dist",
+    "LICENSE.gb-player"
+  ],
+  "scripts": {
+    "build": "sh build.sh",
+    "build:demo": "npm run build && tsc -p demo && cp demo/index.html demo/style.css LICENSE LICENSE.gb-player site/ && cp dist/gb-player-wasm.js dist/gb-player-wasm_bg.wasm site/",
+    "demo": "npm run build:demo && python3 -m http.server 5184 --bind 127.0.0.1 --directory site",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/audioworklet": "^0.0.103",
+    "typescript": "^7.0.2"
+  }
+}

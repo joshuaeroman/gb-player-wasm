@@ -1,0 +1,17 @@
+[package]
+name = "gb-player-wasm"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+gb-music = { git = "https://github.com/SeeLog/gb-player.git", rev = "f5a7a514930e1d8f633f9291f4127228d6d204a6" }
+wasm-bindgen = "=0.2.130"
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
